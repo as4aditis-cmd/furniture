@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aakar Interio — Premium Furniture & Interiors, Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* ═══════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --night:#0D0D0D;
+  --charcoal:#1A1A1A;
+  --dark:#252525;
+  --mid:#3A3A3A;
+  --gold:#C8A96E;
+  --gold2:#E4C98A;
+  --gold3:#F5E6C8;
+  --ivory:#F5F0E8;
+  --light:#FAF7F2;
+  --white:#FFFFFF;
+  --muted:#8A7F72;
+  --steel:#4A5568;
+  --teal:#2D6A6A;
+  --rust:#8B3A2A;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--night);color:var(--ivory);
+  overflow-x:hidden;cursor:none;
+}
+
+/* ── CURSOR ── */
+#cursor{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--gold);position:fixed;
+  pointer-events:none;z-index:10000;
+  mix-blend-mode:difference;
+  transition:transform .15s ease;
+}
+#cursor-ring{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(200,169,110,.5);
+  position:fixed;pointer-events:none;z-index:9999;
+  transition:all .25s cubic-bezier(.25,.46,.45,.94);
+}
+body:hover #cursor{transform:scale(1)}
+
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;background:var(--night);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;
+}
+.ld-sign{
+  position:relative;width:80px;height:80px;
+  border:1px solid rgba(200,169,110,.2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.ld-sign::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:var(--gold);
+  animation:ldspin 1.2s linear infinite;
+}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+.ld-a{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:var(--gold);line-height:1;
+}
+.ld-text{
+  font-family:'Outfit',sans-serif;font-size:.6rem;letter-spacing:6px;
+  text-transform:uppercase;color:var(--muted);
+  opacity:0;animation:ldfade 1s ease .6s forwards;
+}
+@keyframes ldfade{to{opacity:1}}
+.ld-bar{width:200px;height:1px;background:rgba(200,169,110,.15);overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--gold);animation:ldfill 2.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ldfill{to{width:100%}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.4rem 4rem;display:flex;align-items:center;justify-content:space-between;
+  transition:all .5s ease;
+}
+nav.solid{
+  background:rgba(13,13,13,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,169,110,.12);padding:1rem 4rem;
+}
+.nav-logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.nav-logo-img{
+  width:44px;height:44px;object-fit:cover;
+  border:1px solid rgba(200,169,110,.3);
+}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;
+}
+.nav-logo-sub{font-size:.48rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:.7rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(245,240,232,.55);text-decoration:none;transition:color .3s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--gold);color:var(--night);padding:.55rem 1.5rem;
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  text-decoration:none;transition:all .3s;
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  position:relative;height:100vh;min-height:700px;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#0D0D0D 0%,#1A1208 40%,#0D0D0D 100%);
+}
+/* Geometric lines */
+.hero-geo{position:absolute;inset:0;overflow:hidden;opacity:.08}
+.hero-geo line{stroke:var(--gold);stroke-width:.5}
+/* Image collage right */
+.hero-imgs{
+  position:absolute;right:0;top:0;bottom:0;width:52%;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;
+}
+.hero-img-cell{overflow:hidden;position:relative}
+.hero-img-cell img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 8s ease;
+  animation:khero 8s ease-in-out infinite alternate;
+}
+@keyframes khero{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-img-cell:nth-child(2) img{animation-delay:-2s}
+.hero-img-cell:nth-child(3) img{animation-delay:-4s}
+.hero-img-cell:nth-child(4) img{animation-delay:-6s}
+/* dark overlay on right images */
+.hero-img-cell::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(13,13,13,.9) 0%,rgba(13,13,13,.2) 100%);
+}
+/* Left gradient mask */
+.hero-left-mask{
+  position:absolute;left:0;top:0;bottom:0;width:55%;
+  background:linear-gradient(to right,var(--night) 55%,transparent 100%);
+  z-index:2;
+}
+.hero-content{
+  position:relative;z-index:5;padding-left:4rem;max-width:620px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.8rem;
+  font-size:.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;opacity:0;transform:translateY(20px);
+  animation:fadeup .8s ease .5s forwards;
+}
+.hero-eyebrow::before{content:'';display:block;width:2.5rem;height:1px;background:var(--gold)}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,6rem);font-weight:900;line-height:1;
+  color:var(--white);margin-bottom:1.2rem;
+  opacity:0;transform:translateY(40px);
+  animation:fadeup 1s ease .7s forwards;
+}
+.hero-h1 em{
+  font-style:italic;color:transparent;
+  -webkit-text-stroke:1px var(--gold);
+}
+.hero-h1 span{color:var(--gold)}
+.hero-sub{
+  font-size:1rem;color:rgba(245,240,232,.55);line-height:1.85;
+  max-width:440px;margin-bottom:2.8rem;
+  opacity:0;animation:fadeup .8s ease 1s forwards;
+}
+.hero-actions{
+  display:flex;gap:1.2rem;flex-wrap:wrap;
+  opacity:0;animation:fadeup .8s ease 1.2s forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--night);padding:.85rem 2.2rem;
+  font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  text-decoration:none;transition:all .35s;display:inline-block;
+  position:relative;overflow:hidden;
+}
+.btn-gold::before{
+  content:'';position:absolute;inset:0;background:var(--gold2);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+}
+.btn-gold:hover::before{transform:scaleX(1)}
+.btn-gold span{position:relative;z-index:1}
+.btn-outline{
+  border:1px solid rgba(200,169,110,.4);color:var(--gold);padding:.85rem 2.2rem;
+  font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:400;
+  text-decoration:none;transition:all .35s;display:inline-block;
+}
+.btn-outline:hover{background:rgba(200,169,110,.1);border-color:var(--gold)}
+
+/* scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:4rem;z-index:5;
+  display:flex;align-items:center;gap:.8rem;
+  opacity:0;animation:fadeup .8s ease 1.5s forwards;
+}
+.hero-scroll span{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.scroll-line{
+  width:3.5rem;height:1px;background:var(--muted);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;background:var(--gold);
+  animation:scrollanim 2s ease infinite;
+}
+@keyframes scrollanim{0%{left:-100%}100%{left:100%}}
+
+/* floating stat badges */
+.hero-badges{
+  position:absolute;right:4rem;bottom:3rem;z-index:10;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.badge{
+  background:rgba(13,13,13,.8);backdrop-filter:blur(8px);
+  border:1px solid rgba(200,169,110,.2);padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  transform:translateX(60px);opacity:0;
+  animation:slidein .7s ease forwards;
+}
+.badge:nth-child(1){animation-delay:1.3s}
+.badge:nth-child(2){animation-delay:1.5s}
+.badge:nth-child(3){animation-delay:1.7s}
+@keyframes slidein{to{transform:translateX(0);opacity:1}}
+.badge-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--gold);line-height:1}
+.badge-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);line-height:1.4}
+
+@keyframes fadeup{to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+.marquee-strip{
+  background:var(--gold);padding:.85rem 0;overflow:hidden;
+}
+.marquee-inner{display:inline-flex;gap:3rem;animation:mq 22s linear infinite;white-space:nowrap}
+.marquee-item{
+  font-family:'Playfair Display',serif;font-size:.85rem;font-weight:400;
+  letter-spacing:3px;text-transform:uppercase;color:var(--night);
+  display:flex;align-items:center;gap:1.5rem;
+}
+.marquee-dot{width:5px;height:5px;background:rgba(13,13,13,.4);border-radius:50%}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════ */
+section{padding:8rem 4rem}
+.sec-tag{
+  font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;
+}
+.sec-tag::before{content:'';display:block;width:2rem;height:1px;background:var(--gold)}
+.sec-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4.5vw,4rem);font-weight:700;
+  line-height:1.1;margin-bottom:1.2rem;
+}
+.sec-h2 em{font-style:italic;color:var(--gold)}
+.sec-body{font-size:.9rem;color:var(--muted);line-height:1.9;max-width:520px}
+
+/* ═══════════════════════════════════════
+   ABOUT / SPLIT
+═══════════════════════════════════════ */
+#about{background:var(--charcoal);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-imgs{position:relative;height:560px}
+/* Stacked tilted images */
+.about-img-back{
+  position:absolute;top:0;left:0;width:75%;height:75%;
+  object-fit:cover;display:block;
+  transform:rotate(-3deg) translateY(20px);
+  filter:brightness(.7);
+  transition:transform .6s ease;
+}
+.about-img-front{
+  position:absolute;bottom:0;right:0;width:72%;height:72%;
+  object-fit:cover;display:block;
+  transform:rotate(2deg);
+  border:4px solid var(--night);
+  transition:transform .6s ease;
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+}
+.about-imgs:hover .about-img-back{transform:rotate(-5deg) translateY(10px)}
+.about-imgs:hover .about-img-front{transform:rotate(0deg)}
+/* Gold accent line */
+.about-line{
+  position:absolute;top:50%;left:-2rem;width:4rem;height:1px;background:var(--gold);
+  transform:translateY(-50%);
+}
+.about-text .sec-h2{color:var(--white)}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(200,169,110,.15)}
+.astat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
+.astat-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ═══════════════════════════════════════
+   COLLECTIONS — 3D card grid
+═══════════════════════════════════════ */
+#collections{background:var(--night)}
+.coll-intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:2rem}
+.coll-intro .sec-h2{color:var(--white)}
+.coll-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.coll-card{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:var(--charcoal);
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94),box-shadow .6s;
+}
+.coll-card:hover{
+  transform:translateY(-8px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(200,169,110,.2);
+}
+.coll-card img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
+  transition:transform .8s ease,filter .5s;
+}
+.coll-card:hover img{transform:scale(1.08);filter:brightness(.7)}
+.coll-card-featured img{aspect-ratio:8/5}
+.coll-card-featured{grid-column:span 2}
+/* Overlay */
+.card-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem 1.8rem;
+  background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 60%,transparent 100%);
+  transform:translateY(20px);opacity:0;
+  transition:all .5s ease;
+}
+.coll-card:hover .card-overlay{transform:translateY(0);opacity:1}
+.card-cat{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.card-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--white)}
+/* always-visible bottom tag */
+.card-tag{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.75),transparent);
+  padding:2.5rem 1.5rem 1.2rem;
+}
+.card-tag-cat{font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.card-tag-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);font-weight:600}
+
+/* ═══════════════════════════════════════
+   PARALLAX BACKGROUND SECTION
+═══════════════════════════════════════ */
+#parallax-sec{
+  position:relative;padding:10rem 4rem;overflow:hidden;
+  text-align:center;
+}
+.parallax-bg{
+  position:absolute;inset:-20%;
+  background-image:url('Screenshot_2026-06-25_211117.png');
+  background-size:cover;background-position:center;
+  filter:brightness(.12) sepia(.3);
+  transform:scale(1.2);
+  transition:transform 0s;
+}
+.parallax-content{position:relative;z-index:2}
+.parallax-content .sec-tag{justify-content:center}
+.parallax-content .sec-tag::before{display:none}
+.parallax-content .sec-tag::after{content:'';display:block;width:2rem;height:1px;background:var(--gold)}
+.parallax-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,6vw,5.5rem);font-weight:900;
+  color:var(--white);line-height:1.05;margin:1rem auto 2rem;max-width:800px;
+}
+.parallax-h2 em{font-style:italic;color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   GHOST IMAGE BACKGROUND SECTION
+═══════════════════════════════════════ */
+#ghost-sec{
+  position:relative;padding:8rem 4rem;overflow:hidden;
+  background:var(--charcoal);
+}
+.ghost-bg-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;
+  opacity:.06;filter:grayscale(1);
+}
+.ghost-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.ghost-text .sec-h2{color:var(--white)}
+.ghost-img-wrap{position:relative}
+.ghost-img-wrap img{width:100%;display:block;object-fit:cover}
+.ghost-img-accent{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:55%;height:55%;object-fit:cover;
+  border:5px solid var(--night);
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.ghost-img-line{
+  position:absolute;top:0;left:-2rem;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+}
+
+/* ═══════════════════════════════════════
+   GALLERY — mosaic
+═══════════════════════════════════════ */
+#gallery{background:var(--night);padding:8rem 0}
+.gallery-head{padding:0 4rem;margin-bottom:3.5rem}
+.gallery-head .sec-h2{color:var(--white)}
+.gallery-mosaic{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:260px;
+  gap:4px;
+}
+.gm-item{overflow:hidden;position:relative;cursor:pointer}
+.gm-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .9s cubic-bezier(.25,.46,.45,.94),filter .5s;
+  filter:brightness(.85) saturate(.9);
+}
+.gm-item:hover img{transform:scale(1.12);filter:brightness(1) saturate(1.1)}
+.gm-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gm-item:nth-child(5){grid-column:span 2}
+/* Gold border flash on hover */
+.gm-item::before{
+  content:'';position:absolute;inset:0;
+  border:2px solid var(--gold);opacity:0;z-index:2;
+  transition:opacity .4s;
+}
+.gm-item:hover::before{opacity:1}
+/* Category label */
+.gm-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
+  padding:2rem 1.2rem .8rem;
+  transform:translateY(100%);transition:transform .4s ease;z-index:3;
+}
+.gm-item:hover .gm-label{transform:translateY(0)}
+.gm-label-text{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   FEATURED PRODUCT — horizontal scroll
+═══════════════════════════════════════ */
+#featured{background:var(--charcoal);padding:8rem 0}
+.feat-head{padding:0 4rem;margin-bottom:3rem}
+.feat-head .sec-h2{color:var(--white)}
+.feat-track-wrap{overflow:hidden;padding:1rem 0}
+.feat-track{
+  display:flex;gap:2rem;padding:1rem 4rem;
+  animation:featscroll 30s linear infinite;
+  width:max-content;
+}
+.feat-track:hover{animation-play-state:paused}
+@keyframes featscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.feat-card{
+  flex:0 0 320px;background:var(--dark);border:1px solid rgba(200,169,110,.08);
+  overflow:hidden;transition:all .5s;position:relative;
+}
+.feat-card:hover{border-color:rgba(200,169,110,.35);transform:translateY(-6px)}
+.feat-card img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .7s}
+.feat-card:hover img{transform:scale(1.07)}
+.feat-card-body{padding:1.4rem 1.5rem}
+.feat-card-cat{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.feat-card-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);font-weight:600}
+.feat-card-line{width:2rem;height:1px;background:var(--gold);margin-top:.8rem;transition:width .4s}
+.feat-card:hover .feat-card-line{width:4rem}
+
+/* ═══════════════════════════════════════
+   WHY US — dark with gold accents
+═══════════════════════════════════════ */
+#why{background:var(--night);overflow:hidden}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.why-text .sec-h2{color:var(--white)}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.why-card{
+  padding:2rem;border:1px solid rgba(200,169,110,.1);
+  background:var(--charcoal);
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:var(--gold);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .4s;
+}
+.why-card:hover::before{transform:scaleY(1)}
+.why-card:hover{transform:translateY(-4px);border-color:rgba(200,169,110,.3)}
+.why-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+.why-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);margin-bottom:.7rem}
+.why-desc{font-size:.8rem;color:var(--muted);line-height:1.8}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS — dark cards
+═══════════════════════════════════════ */
+#testi{background:var(--charcoal);padding:8rem 4rem}
+.testi-scroll{overflow:hidden;margin-top:3.5rem}
+.testi-track{
+  display:flex;gap:2rem;
+  animation:tscroll 28s linear infinite;width:max-content;
+}
+.testi-track:hover{animation-play-state:paused}
+@keyframes tscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testi-card{
+  flex:0 0 380px;padding:2.2rem 2rem;
+  background:var(--dark);border:1px solid rgba(200,169,110,.1);
+  position:relative;
+}
+.testi-card::before{
+  content:'"\201C"';font-family:'Playfair Display',serif;
+  font-size:5rem;line-height:1;color:rgba(200,169,110,.1);
+  position:absolute;top:.5rem;left:1.5rem;
+}
+.testi-stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:.95rem;color:rgba(245,240,232,.7);line-height:1.75;margin-bottom:1.5rem;
+}
+.testi-name{font-size:.75rem;font-weight:500;color:var(--white);letter-spacing:1px}
+.testi-loc{font-size:.65rem;color:var(--muted);margin-top:.2rem}
+
+/* ═══════════════════════════════════════
+   PROCESS — timeline
+═══════════════════════════════════════ */
+#process{background:var(--night)}
+.process-line{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:5rem;position:relative;
+}
+.process-line::before{
+  content:'';position:absolute;top:2rem;left:2rem;right:2rem;
+  height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.proc-item{padding:0 2rem;position:relative;z-index:1}
+.proc-num-wrap{
+  width:4rem;height:4rem;border-radius:50%;
+  background:var(--night);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:2rem;
+}
+.proc-num{
+  font-family:'Playfair Display',serif;font-size:1.2rem;
+  font-weight:700;color:var(--gold);
+}
+.proc-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);margin-bottom:.7rem}
+.proc-desc{font-size:.8rem;color:var(--muted);line-height:1.8}
+.process-line .sec-h2{color:var(--white)}
+
+/* ═══════════════════════════════════════
+   CTA
+═══════════════════════════════════════ */
+#cta{
+  position:relative;padding:10rem 4rem;overflow:hidden;text-align:center;
+  background:var(--charcoal);
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(200,169,110,.08) 0%,transparent 70%);
+}
+/* Rotating gold ring */
+.cta-ring{
+  position:absolute;top:50%;left:50%;
+  width:600px;height:600px;border-radius:50%;
+  border:1px solid rgba(200,169,110,.06);
+  transform:translate(-50%,-50%);
+  animation:ringrot 20s linear infinite;
+}
+.cta-ring2{
+  position:absolute;top:50%;left:50%;
+  width:400px;height:400px;border-radius:50%;
+  border:1px solid rgba(200,169,110,.1);
+  transform:translate(-50%,-50%);
+  animation:ringrot 12s linear infinite reverse;
+}
+@keyframes ringrot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta-content{position:relative;z-index:2}
+.cta-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5.5vw,5rem);font-weight:900;
+  color:var(--white);line-height:1.05;margin-bottom:1rem;
+}
+.cta-h2 em{font-style:italic;color:var(--gold)}
+.cta-sub{font-size:.9rem;color:var(--muted);max-width:460px;margin:0 auto 3rem;line-height:1.85}
+.cta-btns{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.cta-info{
+  display:flex;gap:4rem;justify-content:center;
+  margin-top:5rem;padding-top:3.5rem;
+  border-top:1px solid rgba(200,169,110,.1);flex-wrap:wrap;
+}
+.ci{text-align:center}
+.ci-label{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(200,169,110,.5);margin-bottom:.5rem}
+.ci-val{font-size:.88rem;color:var(--ivory)}
+
+/* ── FOOTER ── */
+footer{background:#080808;padding:5rem 4rem 2rem;border-top:1px solid rgba(200,169,110,.08)}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.f-brand{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.f-brand-img{width:48px;height:48px;object-fit:cover;border:1px solid rgba(200,169,110,.2)}
+.f-brand-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);letter-spacing:2px}
+.f-brand-sub{font-size:.48rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.f-tagline{font-size:.82rem;color:var(--muted);line-height:1.7;max-width:300px}
+.f-col h4{font-size:.58rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.f-col a{font-size:.8rem;color:rgba(245,240,232,.38);text-decoration:none;transition:color .25s;letter-spacing:.5px}
+.f-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(200,169,110,.06);padding-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.f-copy{font-size:.62rem;letter-spacing:1px;color:rgba(245,240,232,.18)}
+
+/* ── WA FLOAT ── */
+.wa-float{
+  position:fixed;bottom:2.5rem;right:2.5rem;width:3.2rem;height:3.2rem;
+  border-radius:50%;background:#25D366;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:1.4rem;text-decoration:none;
+  z-index:1000;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s;
+}
+.wa-float:hover{transform:scale(1.12)}
+
+/* ── SCROLL REVEALS ── */
+.sr{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.sr.in{opacity:1;transform:translateY(0)}
+.sr-left{opacity:0;transform:translateX(-50px);transition:opacity .9s ease,transform .9s ease}
+.sr-left.in{opacity:1;transform:translateX(0)}
+.sr-right{opacity:0;transform:translateX(50px);transition:opacity .9s ease,transform .9s ease}
+.sr-right.in{opacity:1;transform:translateX(0)}
+.sr-scale{opacity:0;transform:scale(.92);transition:opacity .9s ease,transform .9s ease}
+.sr-scale.in{opacity:1;transform:scale(1)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:1rem 2rem}nav.solid{padding:.85rem 2rem}
+  .nav-links{display:none}
+  section{padding:6rem 2rem}
+  #hero .hero-content{padding-left:2rem}
+  .about-grid,.why-grid,.ghost-content,.footer-top{grid-template-columns:1fr}
+  .hero-imgs{width:100%;opacity:.25}
+  .hero-left-mask{width:100%;background:rgba(13,13,13,.7)}
+  .hero-badges{display:none}
+  .coll-grid{grid-template-columns:1fr 1fr}
+  .coll-card-featured{grid-column:span 2}
+  .gallery-mosaic{grid-template-columns:1fr 1fr}
+  .gm-item:nth-child(1){grid-column:span 2}
+  .process-line{grid-template-columns:1fr 1fr}
+  .cta-info{gap:2rem}
+}
+@media(max-width:600px){
+  .coll-grid{grid-template-columns:1fr}.coll-card-featured{grid-column:span 1}
+  .why-cards{grid-template-columns:1fr}
+  .process-line{grid-template-columns:1fr}
+  .gallery-mosaic{grid-template-columns:1fr}
+  .gm-item:nth-child(1){grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-sign"><div class="ld-a">A</div></div>
+  <div class="ld-text">Aakar Interio — Delhi</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img class="nav-logo-img" src="Screenshot_2026-06-25_210928.png" alt="Aakar Interio"/>
+    <div>
+      <div class="nav-logo-text">Aakar Interio</div>
+      <div class="nav-logo-sub">Premium Furniture · Delhi</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="https://wa.me/917065067270?text=Hi+Aakar+Interio%2C+I+want+to+know+more" class="nav-cta">WhatsApp Us</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <!-- SVG geometric lines -->
+  <div class="hero-geo">
+    <svg width="100%" height="100%" viewBox="0 0 1400 800" preserveAspectRatio="none">
+      <line x1="0" y1="0" x2="700" y2="800"/>
+      <line x1="200" y1="0" x2="900" y2="800"/>
+      <line x1="400" y1="0" x2="1100" y2="800"/>
+      <line x1="0" y1="400" x2="1400" y2="200"/>
+      <line x1="0" y1="600" x2="1400" y2="400"/>
+    </svg>
+  </div>
+  <!-- Right image collage -->
+  <div class="hero-imgs">
+    <div class="hero-img-cell"><img src="Screenshot_2026-06-25_210952.png" alt="Bedside Table"/></div>
+    <div class="hero-img-cell"><img src="Screenshot_2026-06-25_211000.png" alt="Blue Sofa"/></div>
+    <div class="hero-img-cell"><img src="Screenshot_2026-06-25_211137.png" alt="Dining"/></div>
+    <div class="hero-img-cell"><img src="Screenshot_2026-06-25_211145.png" alt="Console"/></div>
+  </div>
+  <div class="hero-left-mask"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">5, Radhey Puri Ext-2, Delhi · Est. 2010</div>
+    <h1 class="hero-h1">
+      Where <em>Art</em><br/>
+      Meets <span>Interior</span>
+    </h1>
+    <p class="hero-sub">Bespoke furniture & luxury interiors handcrafted for Delhi's most refined homes. From custom beds to complete living spaces — every detail, perfected.</p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-gold"><span>Explore Collections</span></a>
+      <a href="https://wa.me/917065067270" class="btn-outline">Custom Order</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-badges">
+    <div class="badge">
+      <div class="badge-num">15+</div>
+      <div class="badge-label">Years of<br/>Excellence</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">1000+</div>
+      <div class="badge-label">Projects<br/>Delivered</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">100%</div>
+      <div class="badge-label">Custom<br/>Crafted</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item"><span class="marquee-dot"></span>Luxury Sofas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Beds</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Modular Kitchens</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dining Sets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Pooja Units</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wardrobes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Console Tables</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Coffee Tables</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Luxury Sofas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Beds</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Modular Kitchens</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dining Sets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Pooja Units</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wardrobes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Console Tables</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Coffee Tables</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-imgs sr-left">
+      <img class="about-img-back" src="Screenshot_2026-06-25_211054.png" alt="Wardrobe"/>
+      <img class="about-img-front" src="Screenshot_2026-06-25_211104.png" alt="Leather Bed"/>
+      <div class="about-line"></div>
+    </div>
+    <div class="about-text sr-right">
+      <div class="sec-tag">About Aakar Interio</div>
+      <h2 class="sec-h2">Crafting <em>spaces</em><br/>since 2010</h2>
+      <p class="sec-body">Based in Radhey Puri Ext-2, Delhi, Aakar Interio has been redefining luxury living for over a decade. We don't just make furniture — we craft experiences, memories, and lifestyles. Every piece is a signature of our commitment to excellence.</p>
+      <div class="about-stats">
+        <div>
+          <div class="astat-num" data-count="15">0</div>
+          <div class="astat-label">Years in Business</div>
+        </div>
+        <div>
+          <div class="astat-num" data-count="1000">0</div>
+          <div class="astat-label">Projects Done</div>
+        </div>
+        <div>
+          <div class="astat-num" data-count="100">0</div>
+          <div class="astat-label">% Custom Made</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COLLECTIONS ═══ -->
+<section id="collections">
+  <div class="coll-intro">
+    <div>
+      <div class="sec-tag sr">Our Collections</div>
+      <h2 class="sec-h2 sr" style="color:var(--white)">Furniture for <em>every</em><br/>statement space</h2>
+    </div>
+    <a href="https://wa.me/917065067270" class="btn-outline sr">Request Catalogue</a>
+  </div>
+  <div class="coll-grid">
+    <div class="coll-card coll-card-featured sr">
+      <img src="Screenshot_2026-06-25_211137.png" alt="Luxury Dining"/>
+      <div class="card-tag"><div class="card-tag-cat">Dining Room</div><div class="card-tag-name">Crystal Chandelier Dining Set</div></div>
+      <div class="card-overlay"><div class="card-cat">Dining Room</div><div class="card-title">Crystal Chandelier Dining Set</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_210952.png" alt="Bedside"/>
+      <div class="card-tag"><div class="card-tag-cat">Bedroom</div><div class="card-tag-name">Fluted Bedside Table</div></div>
+      <div class="card-overlay"><div class="card-cat">Bedroom</div><div class="card-title">Fluted Bedside Table</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211000.png" alt="Blue Sofa"/>
+      <div class="card-tag"><div class="card-tag-cat">Living Room</div><div class="card-tag-name">Royal Blue Chesterfield Set</div></div>
+      <div class="card-overlay"><div class="card-cat">Living Room</div><div class="card-title">Royal Blue Chesterfield Set</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211007.png" alt="Accent Chair"/>
+      <div class="card-tag"><div class="card-tag-cat">Seating</div><div class="card-tag-name">Saddle Accent Chair</div></div>
+      <div class="card-overlay"><div class="card-cat">Seating</div><div class="card-title">Saddle Accent Chair</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211014.png" alt="Leather Bed"/>
+      <div class="card-tag"><div class="card-tag-cat">Bedroom</div><div class="card-tag-name">Cognac Leather King Bed</div></div>
+      <div class="card-overlay"><div class="card-cat">Bedroom</div><div class="card-title">Cognac Leather King Bed</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211024.png" alt="Hex Tables"/>
+      <div class="card-tag"><div class="card-tag-cat">Tables</div><div class="card-tag-name">Hexagon Nest Coffee Table</div></div>
+      <div class="card-overlay"><div class="card-cat">Tables</div><div class="card-title">Hexagon Nest Coffee Table</div></div>
+    </div>
+    <div class="coll-card coll-card-featured sr">
+      <img src="Screenshot_2026-06-25_211145.png" alt="Console"/>
+      <div class="card-tag"><div class="card-tag-cat">Hallway</div><div class="card-tag-name">Arch Gold Console Cabinet</div></div>
+      <div class="card-overlay"><div class="card-cat">Hallway</div><div class="card-title">Arch Gold Console Cabinet</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211033.png" alt="Chaise"/>
+      <div class="card-tag"><div class="card-tag-cat">Lounge</div><div class="card-tag-name">Sage Chaise Longue</div></div>
+      <div class="card-overlay"><div class="card-cat">Lounge</div><div class="card-title">Sage Chaise Longue</div></div>
+    </div>
+    <div class="coll-card sr">
+      <img src="Screenshot_2026-06-25_211045.png" alt="Pooja Unit"/>
+      <div class="card-tag"><div class="card-tag-cat">Devotional</div><div class="card-tag-name">Carved Pooja Mandir Unit</div></div>
+      <div class="card-overlay"><div class="card-cat">Devotional</div><div class="card-title">Carved Pooja Mandir Unit</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARALLAX TEXT SECTION ═══ -->
+<section id="parallax-sec">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div class="parallax-content">
+    <div class="sec-tag sr" style="color:var(--gold)">Our Philosophy</div>
+    <h2 class="parallax-h2 sr">
+      "<em>Every room tells</em><br/>a story. We write<br/>yours in luxury."
+    </h2>
+    <a href="#collections" class="btn-gold sr"><span>Discover Our Work</span></a>
+  </div>
+</section>
+
+<!-- ═══ GHOST IMAGE BACKGROUND SECTION ═══ -->
+<section id="ghost-sec">
+  <!-- Faint background image -->
+  <img class="ghost-bg-img" src="Screenshot_2026-06-25_211117.png" alt="bg"/>
+  <div class="ghost-content">
+    <div class="ghost-text">
+      <div class="sec-tag sr-left">Signature Pieces</div>
+      <h2 class="sec-h2 sr-left" style="color:var(--white)">Marble tops.<br/><em>Gold accents.</em><br/>Pure luxury.</h2>
+      <p class="sec-body sr-left" style="margin-top:1rem">Our signature collection blends Italian marble surfaces with brushed gold hardware and fluted woodwork — a design language that defines contemporary luxury for Delhi's discerning homes.</p>
+      <a href="https://wa.me/917065067270?text=I+want+to+enquire+about+your+signature+pieces" class="btn-gold sr-left" style="margin-top:2rem;display:inline-block"><span>Enquire Now</span></a>
+    </div>
+    <div class="ghost-img-wrap sr-right">
+      <img src="Screenshot_2026-06-25_211117.png" alt="Coffee Table" style="aspect-ratio:4/5;object-fit:cover;display:block"/>
+      <img class="ghost-img-accent" src="Screenshot_2026-06-25_211154.png" alt="Nesting Tables"/>
+      <div class="ghost-img-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="gallery-head">
+    <div class="sec-tag sr">Project Gallery</div>
+    <h2 class="sec-h2 sr">Homes we've <em>transformed</em></h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211137.png" alt="Dining"/>
+      <div class="gm-label"><div class="gm-label-text">Luxury Dining Room</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_210952.png" alt="Bedside"/>
+      <div class="gm-label"><div class="gm-label-text">Bedroom Detail</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211104.png" alt="Bed"/>
+      <div class="gm-label"><div class="gm-label-text">Leather Bed</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211203.png" alt="Green Sofa"/>
+      <div class="gm-label"><div class="gm-label-text">Emerald Sofa</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211145.png" alt="Console"/>
+      <div class="gm-label"><div class="gm-label-text">Arch Console</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211033.png" alt="Chaise"/>
+      <div class="gm-label"><div class="gm-label-text">Chaise Longue</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211045.png" alt="Pooja"/>
+      <div class="gm-label"><div class="gm-label-text">Pooja Unit</div></div>
+    </div>
+    <div class="gm-item sr">
+      <img src="Screenshot_2026-06-25_211054.png" alt="Wardrobe"/>
+      <div class="gm-label"><div class="gm-label-text">Wardrobe</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED AUTO-SCROLL ═══ -->
+<section id="featured">
+  <div class="feat-head">
+    <div class="sec-tag sr">Showroom Highlights</div>
+    <h2 class="sec-h2 sr" style="color:var(--white)">Pieces that <em>define</em> spaces</h2>
+  </div>
+  <div class="feat-track-wrap">
+    <div class="feat-track">
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211007.png" alt="Chair"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Seating</div><div class="feat-card-title">Saddle Accent Chair</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211213.png" alt="Storage Bed"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Bedroom</div><div class="feat-card-title">Hydraulic Storage Bed</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211024.png" alt="Tables"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Tables</div><div class="feat-card-title">Hexagon Nest Table</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211154.png" alt="Nesting"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Tables</div><div class="feat-card-title">Black Marble Nesting Set</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211117.png" alt="Coffee Table"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Living Room</div><div class="feat-card-title">Fluted Marble Coffee Table</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211203.png" alt="Green Sofa"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Sofas</div><div class="feat-card-title">Emerald Channel Sofa</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_210913.png" alt="Signage"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Our Brand</div><div class="feat-card-title">Aakar Interio Showroom</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211014.png" alt="Bed"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Bedroom</div><div class="feat-card-title">Cognac Leather Bed</div><div class="feat-card-line"></div></div>
+      </div>
+      <!-- duplicate for seamless loop -->
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211007.png" alt="Chair"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Seating</div><div class="feat-card-title">Saddle Accent Chair</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211213.png" alt="Storage Bed"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Bedroom</div><div class="feat-card-title">Hydraulic Storage Bed</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211024.png" alt="Tables"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Tables</div><div class="feat-card-title">Hexagon Nest Table</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211154.png" alt="Nesting"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Tables</div><div class="feat-card-title">Black Marble Nesting Set</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211117.png" alt="Coffee Table"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Living Room</div><div class="feat-card-title">Fluted Marble Coffee Table</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211203.png" alt="Green Sofa"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Sofas</div><div class="feat-card-title">Emerald Channel Sofa</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_210913.png" alt="Signage"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Our Brand</div><div class="feat-card-title">Aakar Interio Showroom</div><div class="feat-card-line"></div></div>
+      </div>
+      <div class="feat-card">
+        <img src="Screenshot_2026-06-25_211014.png" alt="Bed"/>
+        <div class="feat-card-body"><div class="feat-card-cat">Bedroom</div><div class="feat-card-title">Cognac Leather Bed</div><div class="feat-card-line"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="sec-tag sr-left">Why Aakar Interio</div>
+      <h2 class="sec-h2 sr-left">Built on <em>trust</em>,<br/>Delivered in <em>luxury</em></h2>
+      <p class="sec-body sr-left" style="margin-top:1rem">We aren't just a furniture store — we're design partners. From first sketch to final installation, we own every detail of your interior journey.</p>
+      <a href="https://wa.me/917065067270" class="btn-gold sr-left" style="margin-top:2.5rem;display:inline-block"><span>Talk to Us</span></a>
+    </div>
+    <div class="why-cards">
+      <div class="why-card sr">
+        <span class="why-icon">🎨</span>
+        <div class="why-title">Custom Design</div>
+        <p class="why-desc">Every piece is made to your exact specifications — size, fabric, finish, and form. Nothing off the shelf.</p>
+      </div>
+      <div class="why-card sr">
+        <span class="why-icon">💎</span>
+        <div class="why-title">Premium Materials</div>
+        <p class="why-desc">Italian marble, genuine leather, solid wood, brass hardware — only the finest materials enter our workshop.</p>
+      </div>
+      <div class="why-card sr">
+        <span class="why-icon">🏆</span>
+        <div class="why-title">15+ Years Experience</div>
+        <p class="why-desc">Over a decade of delivering premium interiors across Delhi, NCR, and beyond. Experience you can feel.</p>
+      </div>
+      <div class="why-card sr">
+        <span class="why-icon">🚛</span>
+        <div class="why-title">White Glove Delivery</div>
+        <p class="why-desc">Our team delivers and installs every piece with care. We leave only after your space is perfect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testi">
+  <div class="sec-tag sr">Client Voices</div>
+  <h2 class="sec-h2 sr" style="color:var(--white)">What our clients <em>say</em></h2>
+  <div class="testi-scroll">
+    <div class="testi-track">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Aakar Interio transformed our living room completely. The blue Chesterfield sofa set is a showstopper — everyone who visits asks about it."</p>
+        <div class="testi-name">Priya S.</div>
+        <div class="testi-loc">Rohini, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The custom bed with hydraulic storage is exactly what we needed. Quality is exceptional and delivery was smooth. Highly recommend!"</p>
+        <div class="testi-name">Rajesh M.</div>
+        <div class="testi-loc">Dwarka, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Got our entire dining room done — the marble table with crystal chandelier looks straight out of a luxury hotel. Phenomenal work."</p>
+        <div class="testi-name">Sunita K.</div>
+        <div class="testi-loc">Vasant Kunj, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Pooja unit is absolutely divine. The craftmanship, the wood finishing, and the LED lighting inside — it's like a temple in our home."</p>
+        <div class="testi-name">Anita R.</div>
+        <div class="testi-loc">Janakpuri, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The console table with arch cutouts and gold base is the most gorgeous piece of furniture I own. Aakar Interio's attention to detail is unmatched."</p>
+        <div class="testi-name">Neha V.</div>
+        <div class="testi-loc">Greater Kailash, Delhi</div>
+      </div>
+      <!-- dup -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Aakar Interio transformed our living room completely. The blue Chesterfield sofa set is a showstopper — everyone who visits asks about it."</p>
+        <div class="testi-name">Priya S.</div>
+        <div class="testi-loc">Rohini, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The custom bed with hydraulic storage is exactly what we needed. Quality is exceptional and delivery was smooth. Highly recommend!"</p>
+        <div class="testi-name">Rajesh M.</div>
+        <div class="testi-loc">Dwarka, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Got our entire dining room done — the marble table with crystal chandelier looks straight out of a luxury hotel. Phenomenal work."</p>
+        <div class="testi-name">Sunita K.</div>
+        <div class="testi-loc">Vasant Kunj, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Pooja unit is absolutely divine. The craftmanship, the wood finishing, and the LED lighting inside — it's like a temple in our home."</p>
+        <div class="testi-name">Anita R.</div>
+        <div class="testi-loc">Janakpuri, Delhi</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The console table with arch cutouts and gold base is the most gorgeous piece of furniture I own. Aakar Interio's attention to detail is unmatched."</p>
+        <div class="testi-name">Neha V.</div>
+        <div class="testi-loc">Greater Kailash, Delhi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="sec-tag sr">Our Process</div>
+  <h2 class="sec-h2 sr" style="color:var(--white);max-width:500px">From <em>concept</em> to<br/>your living room</h2>
+  <div class="process-line">
+    <div class="proc-item sr">
+      <div class="proc-num-wrap"><div class="proc-num">01</div></div>
+      <div class="proc-title">Consultation</div>
+      <p class="proc-desc">Visit our Radhey Puri showroom or WhatsApp us. Share your vision, space measurements, and budget preferences.</p>
+    </div>
+    <div class="proc-item sr">
+      <div class="proc-num-wrap"><div class="proc-num">02</div></div>
+      <div class="proc-title">Design & 3D Render</div>
+      <p class="proc-desc">Our design team creates detailed 3D renders showing exactly how your furniture will look in your space before production.</p>
+    </div>
+    <div class="proc-item sr">
+      <div class="proc-num-wrap"><div class="proc-num">03</div></div>
+      <div class="proc-title">Handcrafted</div>
+      <p class="proc-desc">Your pieces are built by master craftsmen in our Delhi workshop using premium materials. Regular updates provided.</p>
+    </div>
+    <div class="proc-item sr">
+      <div class="proc-num-wrap"><div class="proc-num">04</div></div>
+      <div class="proc-title">Delivery & Install</div>
+      <p class="proc-desc">White-glove delivery and professional installation. We don't leave until your home looks exactly as envisioned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-ring2"></div>
+  <div class="cta-content">
+    <div class="sec-tag sr" style="justify-content:center">Begin Your Journey</div>
+    <h2 class="cta-h2 sr">Ready to <em>transform</em><br/>your home?</h2>
+    <p class="cta-sub sr">Visit our showroom at 5, Radhey Puri Ext-2, Delhi or call us to schedule a consultation. Let's create something extraordinary together.</p>
+    <div class="cta-btns sr">
+      <a href="https://wa.me/917065067270?text=Hi+Aakar+Interio%2C+I+want+to+discuss+my+interior+project" class="btn-gold"><span>💬 WhatsApp Us</span></a>
+      <a href="tel:+917065067270" class="btn-outline">Call Now</a>
+    </div>
+    <div class="cta-info sr">
+      <div class="ci">
+        <div class="ci-label">Showroom</div>
+        <div class="ci-val">5, Radhey Puri Ext-2, Delhi-51</div>
+      </div>
+      <div class="ci">
+        <div class="ci-label">Hours</div>
+        <div class="ci-val">Mon–Sun · 10 AM – 8 PM</div>
+      </div>
+      <div class="ci">
+        <div class="ci-label">WhatsApp</div>
+        <div class="ci-val">+91 70650 67270</div>
+      </div>
+      <div class="ci">
+        <div class="ci-label">Service Area</div>
+        <div class="ci-val">Delhi · Noida · Gurgaon · NCR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-brand">
+        <img class="f-brand-img" src="Screenshot_2026-06-25_210928.png" alt="Aakar Interio"/>
+        <div>
+          <div class="f-brand-name">Aakar Interio</div>
+          <div class="f-brand-sub">Premium Furniture & Interiors</div>
+        </div>
+      </div>
+      <p class="f-tagline">Crafting luxury living spaces for Delhi's most discerning homeowners since 2010. Every piece tells a story of craftsmanship and passion.</p>
+    </div>
+    <div class="f-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#collections">Luxury Sofas</a></li>
+        <li><a href="#collections">Custom Beds</a></li>
+        <li><a href="#collections">Dining Sets</a></li>
+        <li><a href="#collections">Pooja Units</a></li>
+        <li><a href="#collections">Coffee Tables</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/Gk8hPrNbAU34iB4s7" target="_blank">5, Radhey Puri Ext-2, Delhi-51</a></li>
+        <li><a href="tel:+917065067270">+91 70650 67270</a></li>
+        <li><a href="https://wa.me/917065067270">WhatsApp</a></li>
+        <li><a href="#">Mon–Sun · 10AM–8PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2024 Aakar Interio · 5, Radhey Puri Ext-2, Delhi · All rights reserved</div>
+    <div class="f-copy">Crafted with passion for luxury living</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917065067270?text=Hi+Aakar+Interio%2C+I+want+to+know+more" class="wa-float" target="_blank">💬</a>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx-6+'px';cur.style.top=my-6+'px';
+});
+(function animCursor(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx-19+'px';ring.style.top=ry-19+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.coll-card,.gm-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';ring.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// ── LOADER ──
+setTimeout(()=>{
+  const l=document.getElementById('loader');
+  l.style.transition='opacity .8s ease';
+  l.style.opacity=0;
+  setTimeout(()=>l.style.display='none',800);
+},2800);
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('solid',window.scrollY>80);
+});
+
+// ── PARALLAX BG ──
+window.addEventListener('scroll',()=>{
+  const pb=document.getElementById('parallaxBg');
+  if(pb){
+    const sec=document.getElementById('parallax-sec');
+    const rect=sec.getBoundingClientRect();
+    const pct=rect.top/window.innerHeight;
+    pb.style.transform=`scale(1.2) translateY(${pct*30}px)`;
+  }
+});
+
+// ── GSAP SCROLL REVEALS ──
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll('.sr,.sr-left,.sr-right,.sr-scale').forEach(el=>{
+  ScrollTrigger.create({
+    trigger:el,start:'top 88%',
+    onEnter:()=>el.classList.add('in')
+  });
+});
+
+// ── 3D CARD TILT ──
+document.querySelectorAll('.coll-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(1000px) rotateY(0) rotateX(0) translateY(0) scale(1)';
+    card.style.transition='transform .6s cubic-bezier(.25,.46,.45,.94)';
+  });
+  card.addEventListener('mouseenter',()=>{ card.style.transition='none'; });
+});
+
+// ── GALLERY HOVER 3D ──
+document.querySelectorAll('.gm-item').forEach(item=>{
+  item.addEventListener('mousemove',e=>{
+    const r=item.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    item.style.transform=`perspective(600px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
+    item.style.zIndex=10;
+  });
+  item.addEventListener('mouseleave',()=>{
+    item.style.transform='perspective(600px) rotateY(0) rotateX(0)';
+    item.style.zIndex=1;
+  });
+});
+
+// ── STATS COUNT UP ──
+ScrollTrigger.create({
+  trigger:'#about',start:'top 70%',once:true,
+  onEnter:()=>{
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const end=+el.dataset.count;
+      const suffix = el.dataset.count==='100'?'%':'+';
+      let cur=0;
+      const step=end/60;
+      const t=setInterval(()=>{
+        cur+=step;
+        if(cur>=end){el.textContent=end+suffix;clearInterval(t);return;}
+        el.textContent=Math.floor(cur)+suffix;
+      },22);
+    });
+  }
+});
+
+// ── HERO 3D mouse parallax ──
+document.getElementById('hero').addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*20;
+  const y=(e.clientY/window.innerHeight-.5)*10;
+  document.querySelector('.hero-content').style.transform=`translate(${x*.3}px,${y*.3}px)`;
+  document.querySelector('.hero-imgs').style.transform=`translate(${-x*.15}px,${-y*.15}px)`;
+});
+</script>
+</body>
+</html>
